@@ -1,0 +1,1546 @@
+{
+  "_environment": {
+    "hardware": {
+      "gpu": {
+        "name": "NVIDIA H800",
+        "uuid": "56b64cc2-61c8-2e60-f861-6da66026f6a0",
+        "total_memory_bytes": 85029158912,
+        "total_memory_gib": 79.19,
+        "compute_capability": "9.0",
+        "multiprocessor_count": 132,
+        "cuda_device_index": 0,
+        "driver_version": "570.124.06"
+      },
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8468V",
+      "cpu_architecture": "x86_64",
+      "cpu_socket_count": 2,
+      "physical_cpu_core_count": 96,
+      "logical_cpu_count": 192,
+      "cpu_threads_per_core": 2,
+      "numa_node_count": 2,
+      "process_cpu_affinity_count": 192,
+      "hypervisor_vendor": null
+    },
+    "software": {
+      "os": "Linux",
+      "os_release": "5.15.0-78-generic",
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "packages": {
+        "torch": "2.13.0",
+        "triton": "3.6.0",
+        "vllm": "0.32.0",
+        "sglang": null
+      },
+      "torch_cuda_version": "13.0",
+      "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_Dec_16_07:23:41_PM_PST_2025\nCuda compilation tools, release 13.1, V13.1.115\nBuild cuda_13.1.r13.1/compiler.37061995_0",
+      "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.4.1.0 (build 37053803) (public-release)"
+    },
+    "run": {
+      "device": "7",
+      "op_timeout_seconds": 1800,
+      "reference_chip": "H800",
+      "only": ["persistent_topk"],
+      "latency_warmup_ms": 25,
+      "latency_rep_ms": 100,
+      "ncu_warmup_calls": 3
+    },
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "7",
+      "CUDA_DEVICE_ORDER": null
+    }
+  },
+  "_scaling_factors": {
+    "reference_chip": "H800",
+    "source_specs": "hardware_specs.json",
+    "chips": [
+      {
+        "vendor": "nvidia",
+        "chip": "H800",
+        "measured": {
+          "bandwidth_gbps": 1.0,
+          "tensor": {
+            "bf16": 1.0,
+            "fp16": 1.0,
+            "fp32": 1.0,
+            "tf32": 1.0,
+            "int8": 1.0,
+            "fp64": 1.0,
+            "fp8": 1.0
+          },
+          "vector": {
+            "bf16": 1.0,
+            "fp16": 1.0,
+            "fp32": 1.0,
+            "int8": 1.0,
+            "fp64": 1.0,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "nvidia",
+        "chip": "H100",
+        "measured": {
+          "bandwidth_gbps": 1.0,
+          "tensor": {
+            "bf16": 1.0,
+            "fp16": 1.043177,
+            "fp32": 1.0,
+            "tf32": 0.964248,
+            "int8": 0.988141,
+            "fp64": 58.895238,
+            "fp8": 1.048242
+          },
+          "vector": {
+            "bf16": 0.99985,
+            "fp16": 0.99985,
+            "fp32": 0.992618,
+            "int8": 1.0003,
+            "fp64": 29.304762,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "thead",
+        "chip": "PPU-ZW810E",
+        "measured": {
+          "bandwidth_gbps": 0.66226,
+          "tensor": {
+            "bf16": 0.133197,
+            "fp16": 0.142668,
+            "fp32": 0.561111,
+            "tf32": 0.119997,
+            "int8": 0.112969,
+            "fp64": 6.6,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.818522,
+            "fp16": 0.829162,
+            "fp32": 0.416993,
+            "int8": 0.198651,
+            "fp64": 6.114286,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "enflame",
+        "chip": "S60",
+        "measured": {
+          "bandwidth_gbps": 0.150341,
+          "tensor": {
+            "bf16": 0.135387,
+            "fp16": 0.144764,
+            "fp32": 0.672634,
+            "tf32": null,
+            "int8": 0.134389,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.026225,
+            "fp16": 0.026225,
+            "fp32": 0.029527,
+            "int8": 0.013338,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "ascend",
+        "chip": "Ascend910B4",
+        "measured": {
+          "bandwidth_gbps": 0.389412,
+          "tensor": {
+            "bf16": 0.035172,
+            "fp16": 0.037468,
+            "fp32": 0.416872,
+            "tf32": null,
+            "int8": 0.034847,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.024876,
+            "fp16": 0.03117,
+            "fp32": 0.025008,
+            "int8": 0.004721,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "metax",
+        "chip": "C550",
+        "measured": {
+          "bandwidth_gbps": 0.472539,
+          "tensor": {
+            "bf16": 0.285784,
+            "fp16": 0.298125,
+            "fp32": 0.816461,
+            "tf32": 0.265815,
+            "int8": 0.291016,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.04166,
+            "fp16": 0.136071,
+            "fp32": 0.542031,
+            "int8": 0.06804,
+            "fp64": 2.152381,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "kunlunxin",
+        "chip": "P800",
+        "measured": {
+          "bandwidth_gbps": 0.206687,
+          "tensor": {
+            "bf16": 0.032282,
+            "fp16": 0.034524,
+            "fp32": null,
+            "tf32": 0.062095,
+            "int8": null,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.017533,
+            "fp16": 0.036565,
+            "fp32": 0.038265,
+            "int8": 0.000899,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "mthreads",
+        "chip": "MTT-S5000",
+        "measured": {
+          "bandwidth_gbps": 0.42387,
+          "tensor": {
+            "bf16": 0.46863,
+            "fp16": 0.499849,
+            "fp32": 0.585391,
+            "tf32": 0.449552,
+            "int8": 0.463452,
+            "fp64": 13.533333,
+            "fp8": 0.504517
+          },
+          "vector": {
+            "bf16": 0.285029,
+            "fp16": 0.284879,
+            "fp32": 0.255348,
+            "int8": 0.095017,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "hygon",
+        "chip": "BW1000",
+        "measured": {
+          "bandwidth_gbps": 0.473529,
+          "tensor": {
+            "bf16": 0.494279,
+            "fp16": 0.526445,
+            "fp32": 1.253704,
+            "tf32": 0.475373,
+            "int8": 0.490587,
+            "fp64": 29.009524,
+            "fp8": 0.268358
+          },
+          "vector": {
+            "bf16": 0.109996,
+            "fp16": 0.454668,
+            "fp32": 0.228834,
+            "int8": 0.114125,
+            "fp64": 14.419048,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "iluvatar",
+        "chip": "BI-V150",
+        "measured": {
+          "bandwidth_gbps": 0.356378,
+          "tensor": {
+            "bf16": 0.220302,
+            "fp16": 0.234676,
+            "fp32": 0.940123,
+            "tf32": null,
+            "int8": 0.391076,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.461262,
+            "fp16": 0.469354,
+            "fp32": 0.230792,
+            "int8": 0.119895,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      }
+    ]
+  },
+  "persistent_topk": {
+    "native_api": "ops.persistent_topk",
+    "shapes": {
+      "[67, 1044, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [67, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [67],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [67, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [67, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 67,
+              "seq_len": 1044,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 8.511999621987343,
+          "latency_ms": 0.008511999621987343,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 356096.0,
+          "U_cuda": 1.6133290000000002,
+          "U_tensor": 0.0,
+          "U_mem": 1.42614,
+          "U_bottle_neck": 1.6133290000000002,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 356096.0,
+              "U_cuda": 1.613329,
+              "U_tensor": 0.0,
+              "U_mem": 1.42614,
+              "T_us": 8.511999621987343
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[128, 1044, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [128, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [128],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [128, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [128, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 128,
+              "seq_len": 1044,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 8.895999751985073,
+          "latency_ms": 0.008895999751985073,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 614144.0,
+          "U_cuda": 3.013901,
+          "U_tensor": 0.0,
+          "U_mem": 2.402845,
+          "U_bottle_neck": 3.013901,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 614144.0,
+              "U_cuda": 3.013901,
+              "U_tensor": 0.0,
+              "U_mem": 2.402845,
+              "T_us": 8.895999751985073
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[256, 1044, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [256, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [256],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [256, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [256, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 256,
+              "seq_len": 1044,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 12.256000190973282,
+          "latency_ms": 0.012256000190973282,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 1155840.0,
+          "U_cuda": 4.331322,
+          "U_tensor": 0.0,
+          "U_mem": 3.246893,
+          "U_bottle_neck": 4.331322,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 1155840.0,
+              "U_cuda": 4.331322,
+              "U_tensor": 0.0,
+              "U_mem": 3.246893,
+              "T_us": 12.256000190973282
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[508, 1044, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [508, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [508],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [508, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [508, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 508,
+              "seq_len": 1044,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 18.94400082528591,
+          "latency_ms": 0.01894400082528591,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 2220800.0,
+          "U_cuda": 5.578176,
+          "U_tensor": 0.0,
+          "U_mem": 4.057075,
+          "U_bottle_neck": 5.578176,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 2220800.0,
+              "U_cuda": 5.578176,
+              "U_tensor": 0.0,
+              "U_mem": 4.057075,
+              "T_us": 18.94400082528591
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[67, 522, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [67, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [67],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [67, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [67, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 67,
+              "seq_len": 522,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 8.54399986565113,
+          "latency_ms": 0.00854399986565113,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 256512.0,
+          "U_cuda": 1.610488,
+          "U_tensor": 0.0,
+          "U_mem": 1.059286,
+          "U_bottle_neck": 1.610488,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 256512.0,
+              "U_cuda": 1.610488,
+              "U_tensor": 0.0,
+              "U_mem": 1.059286,
+              "T_us": 8.54399986565113
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[128, 522, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [128, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [128],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [128, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [128, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 128,
+              "seq_len": 522,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 8.767999708652496,
+          "latency_ms": 0.008767999708652496,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 344064.0,
+          "U_cuda": 2.912537,
+          "U_tensor": 0.0,
+          "U_mem": 1.344861,
+          "U_bottle_neck": 2.912537,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 344064.0,
+              "U_cuda": 2.912537,
+              "U_tensor": 0.0,
+              "U_mem": 1.344861,
+              "T_us": 8.767999708652496
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[256, 522, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [256, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [256],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [256, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [256, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 256,
+              "seq_len": 522,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 12.032000347971916,
+          "latency_ms": 0.012032000347971916,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 613632.0,
+          "U_cuda": 4.114803,
+          "U_tensor": 0.0,
+          "U_mem": 1.695863,
+          "U_bottle_neck": 4.114803,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 613632.0,
+              "U_cuda": 4.114803,
+              "U_tensor": 0.0,
+              "U_mem": 1.695863,
+              "T_us": 12.032000347971916
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[508, 522, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [508, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [508],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [508, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [508, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 508,
+              "seq_len": 522,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 18.49599927663803,
+          "latency_ms": 0.01849599927663803,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 1147392.0,
+          "U_cuda": 5.297982,
+          "U_tensor": 0.0,
+          "U_mem": 2.055511,
+          "U_bottle_neck": 5.297982,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 1147392.0,
+              "U_cuda": 5.297982,
+              "U_tensor": 0.0,
+              "U_mem": 2.055511,
+              "T_us": 18.49599927663803
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[16, 4096, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [16, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [16],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [16, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [16, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 16,
+              "seq_len": 4096,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 17.823999747633934,
+          "latency_ms": 0.017823999747633934,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 366336.0,
+          "U_cuda": 0.479086,
+          "U_tensor": 0.0,
+          "U_mem": 0.596012,
+          "U_bottle_neck": 0.596012,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 366336.0,
+              "U_cuda": 0.479086,
+              "U_tensor": 0.0,
+              "U_mem": 0.596012,
+              "T_us": 17.823999747633934
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[125, 4096, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [125, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [125],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [125, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [125, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 125,
+              "seq_len": 4096,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 10.239999741315842,
+          "latency_ms": 0.010239999741315842,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 2121472.0,
+          "U_cuda": 3.6142130000000003,
+          "U_tensor": 0.0,
+          "U_mem": 8.075109,
+          "U_bottle_neck": 8.075109,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 2121472.0,
+              "U_cuda": 3.614213,
+              "U_tensor": 0.0,
+              "U_mem": 8.075109,
+              "T_us": 10.239999741315842
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[48, 2048, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [48, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [48],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [48, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [48, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 48,
+              "seq_len": 2048,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 9.02399979531765,
+          "latency_ms": 0.00902399979531765,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 466432.0,
+          "U_cuda": 1.250485,
+          "U_tensor": 0.0,
+          "U_mem": 1.8498210000000002,
+          "U_bottle_neck": 1.8498210000000002,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 466432.0,
+              "U_cuda": 1.250485,
+              "U_tensor": 0.0,
+              "U_mem": 1.849821,
+              "T_us": 9.02399979531765
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[120, 2048, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [120, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [120],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [120, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [120, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 120,
+              "seq_len": 2048,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 9.279999881982803,
+          "latency_ms": 0.009279999881982803,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 1056256.0,
+          "U_cuda": 3.046498,
+          "U_tensor": 0.0,
+          "U_mem": 4.076431,
+          "U_bottle_neck": 4.076431,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void FilteredTopKUnifiedKernel<float, int, 4, 512, 0>(const T1 *, T2 *, const T2 *, unsigned int, unsigned int, unsigned int)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 1056256.0,
+              "U_cuda": 3.046498,
+              "U_tensor": 0.0,
+              "U_mem": 4.076431,
+              "T_us": 9.279999881982803
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[3, 32769, 65536, 65536]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [3, 65536],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [3],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [3, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 65536
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [3, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 3,
+              "seq_len": 32769,
+              "max_seq_len": 65536,
+              "stride": 65536,
+              "K": 512
+            }
+          },
+          "T_us": 31.90400078892708,
+          "latency_ms": 0.03190400078892708,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 462336.0,
+          "U_cuda": 0.781108,
+          "U_tensor": 0.0,
+          "U_mem": 0.509824,
+          "U_bottle_neck": 0.781108,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 462336.0,
+              "U_cuda": 0.781108,
+              "U_tensor": 0.0,
+              "U_mem": 0.509824,
+              "T_us": 31.90400078892708
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[5, 16384, 32768, 32768]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [5, 32768],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [5],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [5, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32768
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [5, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 5,
+              "seq_len": 16384,
+              "max_seq_len": 32768,
+              "stride": 32768,
+              "K": 512
+            }
+          },
+          "T_us": 21.47199958562851,
+          "latency_ms": 0.02147199958562851,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 394752.0,
+          "U_cuda": 0.166499,
+          "U_tensor": 0.0,
+          "U_mem": 0.709057,
+          "U_bottle_neck": 0.709057,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 394752.0,
+              "U_cuda": 0.166499,
+              "U_tensor": 0.0,
+              "U_mem": 0.709057,
+              "T_us": 21.47199958562851
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[12, 4105, 4105, 262144]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [12, 262144],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [12],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [12, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 4105
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [12, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 12,
+              "seq_len": 4105,
+              "max_seq_len": 4105,
+              "stride": 262144,
+              "K": 512
+            }
+          },
+          "T_us": 20.287999883294106,
+          "latency_ms": 0.020287999883294106,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 300288.0,
+          "U_cuda": 0.359196,
+          "U_tensor": 0.0,
+          "U_mem": 0.47115999999999997,
+          "U_bottle_neck": 0.47115999999999997,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 300288.0,
+              "U_cuda": 0.359196,
+              "U_tensor": 0.0,
+              "U_mem": 0.47116,
+              "T_us": 20.287999883294106
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[24, 4108, 4108, 262144]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [24, 262144],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [24],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [24, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 4108
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [24, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 24,
+              "seq_len": 4108,
+              "max_seq_len": 4108,
+              "stride": 262144,
+              "K": 512
+            }
+          },
+          "T_us": 20.99199965596199,
+          "latency_ms": 0.02099199965596199,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 498944.0,
+          "U_cuda": 0.741214,
+          "U_tensor": 0.0,
+          "U_mem": 0.816219,
+          "U_bottle_neck": 0.816219,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 498944.0,
+              "U_cuda": 0.741214,
+              "U_tensor": 0.0,
+              "U_mem": 0.816219,
+              "T_us": 20.99199965596199
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[10, 1055, 1055, 262144]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [10, 262144],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [10],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [10, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 1055
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [10, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 10,
+              "seq_len": 1055,
+              "max_seq_len": 1055,
+              "stride": 262144,
+              "K": 512
+            }
+          },
+          "T_us": 15.807999297976494,
+          "latency_ms": 0.015807999297976494,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 137216.0,
+          "U_cuda": 0.223611,
+          "U_tensor": 0.0,
+          "U_mem": 0.271916,
+          "U_bottle_neck": 0.271916,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 137216.0,
+              "U_cuda": 0.223611,
+              "U_tensor": 0.0,
+              "U_mem": 0.271916,
+              "T_us": 15.807999297976494
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      },
+      "[1, 32773, 32773, 262144]": {
+        "torch.float32": {
+          "config": {
+            "inputs": {
+              "logits": {
+                "shape": [1, 262144],
+                "dtype": "torch.float32"
+              },
+              "lengths": {
+                "shape": [1],
+                "dtype": "torch.int32"
+              },
+              "output": {
+                "shape": [1, 512],
+                "dtype": "torch.int32",
+                "note": "原地写回（top-k 索引）"
+              },
+              "workspace": {
+                "shape": [1048576],
+                "dtype": "torch.uint8"
+              },
+              "k": {
+                "scalar": 512
+              },
+              "max_seq_len": {
+                "scalar": 32773
+              }
+            },
+            "outputs": {
+              "output": {
+                "shape": [1, 512],
+                "dtype": "torch.int32"
+              }
+            },
+            "dims": {
+              "kind": "homo",
+              "num_rows": 1,
+              "seq_len": 32773,
+              "max_seq_len": 32773,
+              "stride": 262144,
+              "K": 512
+            }
+          },
+          "T_us": 31.808000057935715,
+          "latency_ms": 0.031808000057935715,
+          "F_cuda": 0.0,
+          "F_tensor": 0.0,
+          "B_mem": 197632.0,
+          "U_cuda": 0.729561,
+          "U_tensor": 0.0,
+          "U_mem": 0.21551699999999996,
+          "U_bottle_neck": 0.729561,
+          "bottle_neck_unit": "cuda",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void persistent_topk_kernel<512, 4>(PersistentTopKParams)",
+              "F_cuda": 0.0,
+              "F_tensor": 0.0,
+              "B_mem": 197632.0,
+              "U_cuda": 0.729561,
+              "U_tensor": 0.0,
+              "U_mem": 0.215517,
+              "T_us": 31.808000057935715
+            }
+          ],
+          "timing_protocol": "triton-do-bench-no-graph-25ms-warmup-100ms-median"
+        }
+      }
+    }
+  }
+}
