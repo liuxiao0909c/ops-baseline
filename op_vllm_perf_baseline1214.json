@@ -1,0 +1,2181 @@
+{
+  "_environment": {
+    "hardware": {
+      "gpu": {
+        "name": "NVIDIA H800",
+        "uuid": "56b64cc2-61c8-2e60-f861-6da66026f6a0",
+        "total_memory_bytes": 85029158912,
+        "total_memory_gib": 79.19,
+        "compute_capability": "9.0",
+        "multiprocessor_count": 132,
+        "cuda_device_index": 0,
+        "driver_version": "570.124.06"
+      },
+      "cpu_model": "Intel(R) Xeon(R) Platinum 8468V",
+      "cpu_architecture": "x86_64",
+      "cpu_socket_count": 2,
+      "physical_cpu_core_count": 96,
+      "logical_cpu_count": 192,
+      "cpu_threads_per_core": 2,
+      "numa_node_count": 2,
+      "process_cpu_affinity_count": 192,
+      "hypervisor_vendor": null
+    },
+    "software": {
+      "os": "Linux",
+      "os_release": "5.15.0-78-generic",
+      "machine": "x86_64",
+      "python": "3.12.3",
+      "packages": {
+        "torch": "2.13.0",
+        "triton": "3.6.0",
+        "vllm": "0.32.0",
+        "sglang": null
+      },
+      "torch_cuda_version": "13.0",
+      "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_Dec_16_07:23:41_PM_PST_2025\nCuda compilation tools, release 13.1, V13.1.115\nBuild cuda_13.1.r13.1/compiler.37061995_0",
+      "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.4.1.0 (build 37053803) (public-release)"
+    },
+    "run": {
+      "device": "7",
+      "op_timeout_seconds": 1800,
+      "reference_chip": "H800",
+      "only": ["fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert"],
+      "latency_warmup_calls": 10,
+      "latency_timed_calls": 50,
+      "ncu_warmup_calls": 3
+    },
+    "environment_variables": {
+      "CUDA_VISIBLE_DEVICES": "7",
+      "CUDA_DEVICE_ORDER": null
+    }
+  },
+  "_scaling_factors": {
+    "reference_chip": "H800",
+    "source_specs": "hardware_specs.json",
+    "chips": [
+      {
+        "vendor": "nvidia",
+        "chip": "H800",
+        "measured": {
+          "bandwidth_gbps": 1.0,
+          "tensor": {
+            "bf16": 1.0,
+            "fp16": 1.0,
+            "fp32": 1.0,
+            "tf32": 1.0,
+            "int8": 1.0,
+            "fp64": 1.0,
+            "fp8": 1.0
+          },
+          "vector": {
+            "bf16": 1.0,
+            "fp16": 1.0,
+            "fp32": 1.0,
+            "int8": 1.0,
+            "fp64": 1.0,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "nvidia",
+        "chip": "H100",
+        "measured": {
+          "bandwidth_gbps": 1.0,
+          "tensor": {
+            "bf16": 1.0,
+            "fp16": 1.043177,
+            "fp32": 1.0,
+            "tf32": 0.964248,
+            "int8": 0.988141,
+            "fp64": 58.895238,
+            "fp8": 1.048242
+          },
+          "vector": {
+            "bf16": 0.99985,
+            "fp16": 0.99985,
+            "fp32": 0.992618,
+            "int8": 1.0003,
+            "fp64": 29.304762,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "thead",
+        "chip": "PPU-ZW810E",
+        "measured": {
+          "bandwidth_gbps": 0.66226,
+          "tensor": {
+            "bf16": 0.133197,
+            "fp16": 0.142668,
+            "fp32": 0.561111,
+            "tf32": 0.119997,
+            "int8": 0.112969,
+            "fp64": 6.6,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.818522,
+            "fp16": 0.829162,
+            "fp32": 0.416993,
+            "int8": 0.198651,
+            "fp64": 6.114286,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "enflame",
+        "chip": "S60",
+        "measured": {
+          "bandwidth_gbps": 0.150341,
+          "tensor": {
+            "bf16": 0.135387,
+            "fp16": 0.144764,
+            "fp32": 0.672634,
+            "tf32": null,
+            "int8": 0.134389,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.026225,
+            "fp16": 0.026225,
+            "fp32": 0.029527,
+            "int8": 0.013338,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "ascend",
+        "chip": "Ascend910B4",
+        "measured": {
+          "bandwidth_gbps": 0.389412,
+          "tensor": {
+            "bf16": 0.035172,
+            "fp16": 0.037468,
+            "fp32": 0.416872,
+            "tf32": null,
+            "int8": 0.034847,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.024876,
+            "fp16": 0.03117,
+            "fp32": 0.025008,
+            "int8": 0.004721,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "metax",
+        "chip": "C550",
+        "measured": {
+          "bandwidth_gbps": 0.472539,
+          "tensor": {
+            "bf16": 0.285784,
+            "fp16": 0.298125,
+            "fp32": 0.816461,
+            "tf32": 0.265815,
+            "int8": 0.291016,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.04166,
+            "fp16": 0.136071,
+            "fp32": 0.542031,
+            "int8": 0.06804,
+            "fp64": 2.152381,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "kunlunxin",
+        "chip": "P800",
+        "measured": {
+          "bandwidth_gbps": 0.206687,
+          "tensor": {
+            "bf16": 0.032282,
+            "fp16": 0.034524,
+            "fp32": null,
+            "tf32": 0.062095,
+            "int8": null,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.017533,
+            "fp16": 0.036565,
+            "fp32": 0.038265,
+            "int8": 0.000899,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "mthreads",
+        "chip": "MTT-S5000",
+        "measured": {
+          "bandwidth_gbps": 0.42387,
+          "tensor": {
+            "bf16": 0.46863,
+            "fp16": 0.499849,
+            "fp32": 0.585391,
+            "tf32": 0.449552,
+            "int8": 0.463452,
+            "fp64": 13.533333,
+            "fp8": 0.504517
+          },
+          "vector": {
+            "bf16": 0.285029,
+            "fp16": 0.284879,
+            "fp32": 0.255348,
+            "int8": 0.095017,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "hygon",
+        "chip": "BW1000",
+        "measured": {
+          "bandwidth_gbps": 0.473529,
+          "tensor": {
+            "bf16": 0.494279,
+            "fp16": 0.526445,
+            "fp32": 1.253704,
+            "tf32": 0.475373,
+            "int8": 0.490587,
+            "fp64": 29.009524,
+            "fp8": 0.268358
+          },
+          "vector": {
+            "bf16": 0.109996,
+            "fp16": 0.454668,
+            "fp32": 0.228834,
+            "int8": 0.114125,
+            "fp64": 14.419048,
+            "fp8": null
+          }
+        }
+      },
+      {
+        "vendor": "iluvatar",
+        "chip": "BI-V150",
+        "measured": {
+          "bandwidth_gbps": 0.356378,
+          "tensor": {
+            "bf16": 0.220302,
+            "fp16": 0.234676,
+            "fp32": 0.940123,
+            "tf32": null,
+            "int8": 0.391076,
+            "fp64": null,
+            "fp8": null
+          },
+          "vector": {
+            "bf16": 0.461262,
+            "fp16": 0.469354,
+            "fp32": 0.230792,
+            "int8": 0.119895,
+            "fp64": null,
+            "fp8": null
+          }
+        }
+      }
+    ]
+  },
+  "fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert": {
+    "native_api": "ops.fused_deepseek_v4_qnorm_rope_kv_rope_quant_insert",
+    "shapes": {
+      "[1, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [1, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [1, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [1],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [1],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [1, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 1,
+              "num_heads": 64
+            }
+          },
+          "T_us": 20.493440069258213,
+          "latency_ms": 0.020493440069258212,
+          "ncu_time_us": 5.44,
+          "bandwidth_gbps": 15.105882352941176,
+          "cuda_tflops": 0.023316176470588236,
+          "tensor_tflops": 0.0,
+          "F_cuda": 126840.0,
+          "F_tensor": 0.0,
+          "B_mem": 82176.0,
+          "U_cuda": 0.158031,
+          "U_tensor": 4.4e-05,
+          "U_mem": 0.45349200000000006,
+          "U_bottle_neck": 0.45349200000000006,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(9, 1, 1)",
+              "nvtx_range": "118033  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5.44,
+              "F_cuda": 126840.0,
+              "F_tensor": 0.0,
+              "B_mem": 82176.0,
+              "U_cuda": 0.158031,
+              "U_tensor": 4.4e-05,
+              "U_mem": 0.453492,
+              "T_us": 20.493440069258213
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.033952001482248306, 0.02502400055527687, 0.02284800074994564, 0.021056000143289566, 0.024768000468611717, 0.021247999742627144, 0.020767999812960625, 0.020896000787615776, 0.020959999412298203, 0.02070399932563305, 0.019680000841617584, 0.020416000857949257, 0.020927999168634415, 0.019967999309301376, 0.019551999866962433, 0.020447999238967896, 0.020031999796628952, 0.01974399946630001, 0.019999999552965164, 0.01958400011062622, 0.0197759997099638, 0.020160000771284103, 0.019519999623298645, 0.019648000597953796, 0.019967999309301376, 0.019936000928282738, 0.01974399946630001, 0.019872000440955162, 0.02070399932563305, 0.019840000197291374, 0.019519999623298645, 0.02038400061428547, 0.019648000597953796, 0.01961600035429001, 0.020160000771284103, 0.01913600042462349, 0.019680000841617584, 0.020096000283956528, 0.02067199908196926, 0.019551999866962433, 0.01942400075495243, 0.019936000928282738, 0.019231999292969704, 0.01894400082528591, 0.020191999152302742, 0.01926399953663349, 0.019071999937295914, 0.019519999623298645, 0.019360000267624855, 0.019519999623298645]
+        }
+      },
+      "[1, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [1, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [1, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [1],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [1],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [1, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 1,
+              "num_heads": 128
+            }
+          },
+          "T_us": 24.00575991719961,
+          "latency_ms": 0.024005759917199613,
+          "ncu_time_us": 5.504,
+          "bandwidth_gbps": 26.88372093023256,
+          "cuda_tflops": 0.045742732558139536,
+          "tensor_tflops": 0.0,
+          "F_cuda": 251768.0,
+          "F_tensor": 0.0,
+          "B_mem": 147968.0,
+          "U_cuda": 0.306904,
+          "U_tensor": 4.3e-05,
+          "U_mem": 0.804924,
+          "U_bottle_neck": 0.804924,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(17, 1, 1)",
+              "nvtx_range": "118163  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5.504,
+              "F_cuda": 251768.0,
+              "F_tensor": 0.0,
+              "B_mem": 147968.0,
+              "U_cuda": 0.306904,
+              "U_tensor": 4.3e-05,
+              "U_mem": 0.804924,
+              "T_us": 24.00575991719961
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.033695999532938004, 0.02735999971628189, 0.02566399984061718, 0.02505600079894066, 0.023615999147295952, 0.023520000278949738, 0.024064000695943832, 0.023744000121951103, 0.023520000278949738, 0.024383999407291412, 0.023903999477624893, 0.02348800003528595, 0.03270399942994118, 0.024800000712275505, 0.023264000192284584, 0.02348800003528595, 0.023711999878287315, 0.023231999948620796, 0.02364799939095974, 0.02409599907696247, 0.02319999970495701, 0.02287999913096428, 0.023391999304294586, 0.023135999217629433, 0.02271999977529049, 0.02287999913096428, 0.023360000923275948, 0.023135999217629433, 0.023104000836610794, 0.0244159996509552, 0.023360000923275948, 0.029311999678611755, 0.023296000435948372, 0.022911999374628067, 0.023135999217629433, 0.02304000034928322, 0.02287999913096428, 0.02319999970495701, 0.022752000018954277, 0.023104000836610794, 0.02304000034928322, 0.02348800003528595, 0.02316799946129322, 0.023296000435948372, 0.02284800074994564, 0.02271999977529049, 0.02271999977529049, 0.022975999861955643, 0.02284800074994564, 0.02300800010561943]
+        }
+      },
+      "[4, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [4, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [4, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [4],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [4],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [4, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 4,
+              "num_heads": 64
+            }
+          },
+          "T_us": 23.619840070605278,
+          "latency_ms": 0.023619840070605278,
+          "ncu_time_us": 5.6,
+          "bandwidth_gbps": 50.51428571428571,
+          "cuda_tflops": 0.0906,
+          "tensor_tflops": 0.0,
+          "F_cuda": 507360.0,
+          "F_tensor": 0.0,
+          "B_mem": 282880.0,
+          "U_cuda": 0.610731,
+          "U_tensor": 0.000171,
+          "U_mem": 1.513201,
+          "U_bottle_neck": 1.513201,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(33, 1, 1)",
+              "nvtx_range": "118293  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5.6,
+              "F_cuda": 507360.0,
+              "F_tensor": 0.0,
+              "B_mem": 282880.0,
+              "U_cuda": 0.610731,
+              "U_tensor": 0.000171,
+              "U_mem": 1.513201,
+              "T_us": 23.619840070605278
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.034143999218940735, 0.026784000918269157, 0.02864000014960766, 0.024800000712275505, 0.024032000452280045, 0.023744000121951103, 0.023903999477624893, 0.02332800067961216, 0.022943999618291855, 0.023455999791622162, 0.023296000435948372, 0.02332800067961216, 0.023072000592947006, 0.02316799946129322, 0.02409599907696247, 0.02304000034928322, 0.023072000592947006, 0.02332800067961216, 0.023520000278949738, 0.022752000018954277, 0.023104000836610794, 0.023135999217629433, 0.023360000923275948, 0.024032000452280045, 0.022943999618291855, 0.02364799939095974, 0.0226879995316267, 0.02304000034928322, 0.02287999913096428, 0.023296000435948372, 0.023744000121951103, 0.02319999970495701, 0.02239999920129776, 0.02316799946129322, 0.02271999977529049, 0.022655999287962914, 0.022655999287962914, 0.022592000663280487, 0.023072000592947006, 0.02425600029528141, 0.02348800003528595, 0.022975999861955643, 0.023104000836610794, 0.023104000836610794, 0.022943999618291855, 0.023072000592947006, 0.022655999287962914, 0.023104000836610794, 0.022816000506281853, 0.0226879995316267]
+        }
+      },
+      "[4, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [4, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [4, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [4],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [4],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [4, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 4,
+              "num_heads": 128
+            }
+          },
+          "T_us": 23.392639942467213,
+          "latency_ms": 0.02339263994246721,
+          "ncu_time_us": 5.888,
+          "bandwidth_gbps": 92.52173913043478,
+          "cuda_tflops": 0.17103804347826088,
+          "tensor_tflops": 0.0,
+          "F_cuda": 1007072.0,
+          "F_tensor": 0.0,
+          "B_mem": 544768.0,
+          "U_cuda": 1.150021,
+          "U_tensor": 0.000163,
+          "U_mem": 2.778358,
+          "U_bottle_neck": 2.778358,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(65, 1, 1)",
+              "nvtx_range": "118423  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5.888,
+              "F_cuda": 1007072.0,
+              "F_tensor": 0.0,
+              "B_mem": 544768.0,
+              "U_cuda": 1.150021,
+              "U_tensor": 0.000163,
+              "U_mem": 2.778358,
+              "T_us": 23.392639942467213
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.04396799951791763, 0.027488000690937042, 0.024224000051617622, 0.024671999737620354, 0.023552000522613525, 0.023391999304294586, 0.02377600036561489, 0.022911999374628067, 0.02287999913096428, 0.022943999618291855, 0.0226879995316267, 0.023391999304294586, 0.02271999977529049, 0.02409599907696247, 0.023264000192284584, 0.023135999217629433, 0.022304000332951546, 0.02316799946129322, 0.022655999287962914, 0.02348800003528595, 0.022592000663280487, 0.022911999374628067, 0.022911999374628067, 0.022624000906944275, 0.022272000089287758, 0.022975999861955643, 0.022624000906944275, 0.022784000262618065, 0.022112000733613968, 0.022463999688625336, 0.023072000592947006, 0.022431999444961548, 0.022752000018954277, 0.02236800082027912, 0.02252800017595291, 0.023264000192284584, 0.02239999920129776, 0.0226879995316267, 0.02287999913096428, 0.02284800074994564, 0.022816000506281853, 0.0226879995316267, 0.022624000906944275, 0.022431999444961548, 0.022592000663280487, 0.02239999920129776, 0.02271999977529049, 0.0225600004196167, 0.022304000332951546, 0.022272000089287758]
+        }
+      },
+      "[17, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [17, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [17, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [17],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [17],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [17, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 17,
+              "num_heads": 64
+            }
+          },
+          "T_us": 23.394560180604458,
+          "latency_ms": 0.023394560180604457,
+          "ncu_time_us": 6.24,
+          "bandwidth_gbps": 184.53333333333333,
+          "cuda_tflops": 0.3455576923076923,
+          "tensor_tflops": 0.0,
+          "F_cuda": 2156280.0,
+          "F_tensor": 0.0,
+          "B_mem": 1151488.0,
+          "U_cuda": 2.332898,
+          "U_tensor": 0.000653,
+          "U_mem": 5.533957,
+          "U_bottle_neck": 5.533957,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(139, 1, 1)",
+              "nvtx_range": "118553  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 6.24,
+              "F_cuda": 2156280.0,
+              "F_tensor": 0.0,
+              "B_mem": 1151488.0,
+              "U_cuda": 2.332898,
+              "U_tensor": 0.000653,
+              "U_mem": 5.533957,
+              "T_us": 23.394560180604458
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.03347200155258179, 0.027103999629616737, 0.02457600086927414, 0.024000000208616257, 0.023871999233961105, 0.023744000121951103, 0.023264000192284584, 0.023104000836610794, 0.023391999304294586, 0.02300800010561943, 0.023296000435948372, 0.022975999861955643, 0.022943999618291855, 0.02284800074994564, 0.022816000506281853, 0.022592000663280487, 0.0226879995316267, 0.022592000663280487, 0.022911999374628067, 0.023264000192284584, 0.023231999948620796, 0.022911999374628067, 0.02300800010561943, 0.022816000506281853, 0.023104000836610794, 0.022624000906944275, 0.022784000262618065, 0.022911999374628067, 0.023264000192284584, 0.022911999374628067, 0.023231999948620796, 0.02380800060927868, 0.023840000852942467, 0.02287999913096428, 0.023104000836610794, 0.022655999287962914, 0.02332800067961216, 0.023231999948620796, 0.02300800010561943, 0.021824000403285027, 0.02332800067961216, 0.02319999970495701, 0.02287999913096428, 0.022816000506281853, 0.023072000592947006, 0.02284800074994564, 0.02332800067961216, 0.023104000836610794, 0.023264000192284584, 0.022943999618291855]
+        }
+      },
+      "[17, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [17, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [17, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [17],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [17],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [17, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 17,
+              "num_heads": 128
+            }
+          },
+          "T_us": 23.78944005817175,
+          "latency_ms": 0.02378944005817175,
+          "ncu_time_us": 7.648,
+          "bandwidth_gbps": 296.234309623431,
+          "cuda_tflops": 0.5596307531380753,
+          "tensor_tflops": 0.0,
+          "F_cuda": 4280056.0,
+          "F_tensor": 0.0,
+          "B_mem": 2265600.0,
+          "U_cuda": 3.7569,
+          "U_tensor": 0.000532,
+          "U_mem": 8.88697,
+          "U_bottle_neck": 8.88697,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(275, 1, 1)",
+              "nvtx_range": "118683  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 7.648,
+              "F_cuda": 4280056.0,
+              "F_tensor": 0.0,
+              "B_mem": 2265600.0,
+              "U_cuda": 3.7569,
+              "U_tensor": 0.000532,
+              "U_mem": 8.88697,
+              "T_us": 23.78944005817175
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.03286400064826012, 0.02703999914228916, 0.025696000084280968, 0.024607999250292778, 0.023584000766277313, 0.023391999304294586, 0.023296000435948372, 0.023135999217629433, 0.023520000278949738, 0.023455999791622162, 0.040192000567913055, 0.02534399926662445, 0.023552000522613525, 0.023615999147295952, 0.023264000192284584, 0.02304000034928322, 0.023264000192284584, 0.02319999970495701, 0.02236800082027912, 0.02304000034928322, 0.02236800082027912, 0.022752000018954277, 0.023104000836610794, 0.022655999287962914, 0.02300800010561943, 0.022336000576615334, 0.023104000836610794, 0.022943999618291855, 0.022816000506281853, 0.022911999374628067, 0.022975999861955643, 0.022336000576615334, 0.023615999147295952, 0.023264000192284584, 0.022784000262618065, 0.0225600004196167, 0.023903999477624893, 0.02319999970495701, 0.022495999932289124, 0.023423999547958374, 0.022752000018954277, 0.022784000262618065, 0.02284800074994564, 0.022655999287962914, 0.02300800010561943, 0.02319999970495701, 0.02332800067961216, 0.02304000034928322, 0.022975999861955643, 0.02284800074994564]
+        }
+      },
+      "[64, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [64, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [64],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [64],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [64, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 64,
+              "num_heads": 64
+            }
+          },
+          "T_us": 23.664639964699745,
+          "latency_ms": 0.023664639964699745,
+          "ncu_time_us": 10.816,
+          "bandwidth_gbps": 396.8757396449704,
+          "cuda_tflops": 0.7505325443786982,
+          "tensor_tflops": 0.0,
+          "F_cuda": 8117760.0,
+          "F_tensor": 0.0,
+          "B_mem": 4292608.0,
+          "U_cuda": 5.051011,
+          "U_tensor": 0.001415,
+          "U_mem": 11.871319,
+          "U_bottle_neck": 11.871319,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(520, 1, 1)",
+              "nvtx_range": "118813  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 10.816,
+              "F_cuda": 8117760.0,
+              "F_tensor": 0.0,
+              "B_mem": 4292608.0,
+              "U_cuda": 5.051011,
+              "U_tensor": 0.001415,
+              "U_mem": 11.871319,
+              "T_us": 23.664639964699745
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.03308799862861633, 0.03001599945127964, 0.02454400062561035, 0.024351999163627625, 0.024191999807953835, 0.024159999564290047, 0.023360000923275948, 0.02271999977529049, 0.02409599907696247, 0.023104000836610794, 0.023072000592947006, 0.02319999970495701, 0.02284800074994564, 0.022752000018954277, 0.023231999948620796, 0.022655999287962914, 0.02252800017595291, 0.02284800074994564, 0.023391999304294586, 0.023072000592947006, 0.02287999913096428, 0.023104000836610794, 0.02319999970495701, 0.02271999977529049, 0.022592000663280487, 0.02284800074994564, 0.02284800074994564, 0.022943999618291855, 0.02287999913096428, 0.0226879995316267, 0.022495999932289124, 0.023423999547958374, 0.023903999477624893, 0.02287999913096428, 0.023072000592947006, 0.02300800010561943, 0.0331839993596077, 0.023231999948620796, 0.02319999970495701, 0.022816000506281853, 0.02502400055527687, 0.0225600004196167, 0.0226879995316267, 0.022655999287962914, 0.022624000906944275, 0.022816000506281853, 0.023072000592947006, 0.0226879995316267, 0.022975999861955643, 0.022975999861955643]
+        }
+      },
+      "[64, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [64, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [64],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [64],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [64, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 64,
+              "num_heads": 128
+            }
+          },
+          "T_us": 26.29823997616768,
+          "latency_ms": 0.02629823997616768,
+          "ncu_time_us": 15.648,
+          "bandwidth_gbps": 542.6584867075665,
+          "cuda_tflops": 1.0297259713701432,
+          "tensor_tflops": 0.0,
+          "F_cuda": 16113152.0,
+          "F_tensor": 0.0,
+          "B_mem": 8491520.0,
+          "U_cuda": 6.900281,
+          "U_tensor": 0.000978,
+          "U_mem": 16.238153,
+          "U_bottle_neck": 16.238153,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernel<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(1032, 1, 1)",
+              "nvtx_range": "118943  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 15.648,
+              "F_cuda": 16113152.0,
+              "F_tensor": 0.0,
+              "B_mem": 8491520.0,
+              "U_cuda": 6.900281,
+              "U_tensor": 0.000978,
+              "U_mem": 16.238153,
+              "T_us": 26.29823997616768
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.035551998764276505, 0.028095999732613564, 0.02643200010061264, 0.02643200010061264, 0.026048000901937485, 0.02598400041460991, 0.025536000728607178, 0.03347200155258179, 0.02800000086426735, 0.027904000133275986, 0.026208000257611275, 0.02643200010061264, 0.025407999753952026, 0.025407999753952026, 0.026623999699950218, 0.025407999753952026, 0.025919999927282333, 0.025760000571608543, 0.025760000571608543, 0.02598400041460991, 0.025567999109625816, 0.025151999667286873, 0.027744000777602196, 0.025887999683618546, 0.026079999282956123, 0.025567999109625816, 0.02595200017094612, 0.02703999914228916, 0.02582399919629097, 0.02550400048494339, 0.025631999596953392, 0.025728000327944756, 0.02611199952661991, 0.025919999927282333, 0.02598400041460991, 0.025567999109625816, 0.0261439997702837, 0.024960000067949295, 0.025536000728607178, 0.025567999109625816, 0.02537599951028824, 0.025312000885605812, 0.025407999753952026, 0.02582399919629097, 0.025119999423623085, 0.025760000571608543, 0.025760000571608543, 0.025631999596953392, 0.02534399926662445, 0.025536000728607178]
+        }
+      },
+      "[1024, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [1024, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [1024, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [17, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [1024],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [1024],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [1024, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 1024,
+              "num_heads": 64
+            }
+          },
+          "T_us": 71.54816031455994,
+          "latency_ms": 0.07154816031455993,
+          "ncu_time_us": 61.504,
+          "bandwidth_gbps": 1922.426638917794,
+          "cuda_tflops": 2.110734651404787,
+          "tensor_tflops": 0.0,
+          "F_cuda": 129818624.0,
+          "F_tensor": 0.0,
+          "B_mem": 118236928.0,
+          "U_cuda": 15.089184,
+          "U_tensor": 0.0,
+          "U_mem": 57.365734,
+          "U_bottle_neck": 57.365734,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(1024, 1, 1)",
+              "nvtx_range": "119073  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 61.504,
+              "F_cuda": 129818624.0,
+              "F_tensor": 0.0,
+              "B_mem": 118236928.0,
+              "U_cuda": 15.089184,
+              "U_tensor": 0.0,
+              "U_mem": 57.365734,
+              "T_us": 71.54816031455994
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.08191999793052673, 0.07459200173616409, 0.07372800260782242, 0.07360000163316727, 0.07046400010585785, 0.07257600128650665, 0.07148800045251846, 0.07132799923419952, 0.07231999933719635, 0.070592001080513, 0.07260800153017044, 0.07068800181150436, 0.0697920024394989, 0.07225599884986877, 0.0724480003118515, 0.07280000299215317, 0.07171200215816498, 0.07264000177383423, 0.0674239993095398, 0.07196799665689468, 0.07023999840021133, 0.06950400024652481, 0.06915199756622314, 0.07436800003051758, 0.07119999825954437, 0.07020799815654755, 0.06982400268316269, 0.07254400104284286, 0.07251200079917908, 0.06892800331115723, 0.07068800181150436, 0.07209599763154984, 0.07203199714422226, 0.06892800331115723, 0.07260800153017044, 0.07222399860620499, 0.07132799923419952, 0.06883200258016586, 0.0721919983625412, 0.07020799815654755, 0.07097599655389786, 0.0681919977068901, 0.07036799937486649, 0.06960000097751617, 0.07065600156784058, 0.07161600142717361, 0.0727040022611618, 0.07097599655389786, 0.07286400347948074, 0.07289600372314453]
+        }
+      },
+      "[1024, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [1024, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [1024, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [17, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [1024],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [1024],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [1024, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 1024,
+              "num_heads": 128
+            }
+          },
+          "T_us": 117.01504036784172,
+          "latency_ms": 0.11701504036784172,
+          "ncu_time_us": 112.992,
+          "bandwidth_gbps": 2237.8657604078167,
+          "cuda_tflops": 2.2810897762673465,
+          "tensor_tflops": 0.0,
+          "F_cuda": 257744896.0,
+          "F_tensor": 0.0,
+          "B_mem": 252860928.0,
+          "U_cuda": 16.023175,
+          "U_tensor": 0.0,
+          "U_mem": 66.775149,
+          "U_bottle_neck": 66.775149,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(1024, 1, 1)",
+              "nvtx_range": "119203  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 112.992,
+              "F_cuda": 257744896.0,
+              "F_tensor": 0.0,
+              "B_mem": 252860928.0,
+              "U_cuda": 16.023175,
+              "U_tensor": 0.0,
+              "U_mem": 66.775149,
+              "T_us": 117.01504036784172
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.12227199971675873, 0.12617599964141846, 0.11587200313806534, 0.11977600306272507, 0.11593600362539291, 0.11843200027942657, 0.1154559999704361, 0.11638399958610535, 0.11635199934244156, 0.1204800009727478, 0.11382400244474411, 0.11395200341939926, 0.11779200285673141, 0.1157120019197464, 0.11535999923944473, 0.1138560026884079, 0.11526399850845337, 0.11497599631547928, 0.11628799885511398, 0.12147200107574463, 0.118367999792099, 0.11667200177907944, 0.11843200027942657, 0.11980800330638885, 0.11503999680280685, 0.11321599781513214, 0.1130559965968132, 0.12166400253772736, 0.1157120019197464, 0.11558400094509125, 0.12035199999809265, 0.11820799857378006, 0.11750400066375732, 0.1188800036907196, 0.11769600212574005, 0.11615999788045883, 0.11558400094509125, 0.12044800072908401, 0.11628799885511398, 0.11644800007343292, 0.11488000303506851, 0.12038400024175644, 0.11366400122642517, 0.11564800143241882, 0.11513599753379822, 0.1159679964184761, 0.11609599739313126, 0.11343999952077866, 0.12137600034475327, 0.11340799927711487]
+        }
+      },
+      "[2048, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [2048, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [2048, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [33, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [2048],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [2048],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [2048, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 2048,
+              "num_heads": 64
+            }
+          },
+          "T_us": 117.18784019351006,
+          "latency_ms": 0.11718784019351006,
+          "ncu_time_us": 105.248,
+          "bandwidth_gbps": 2412.5630890848283,
+          "cuda_tflops": 2.4669090909090907,
+          "tensor_tflops": 0.0,
+          "F_cuda": 259637248.0,
+          "F_tensor": 0.0,
+          "B_mem": 253917440.0,
+          "U_cuda": 17.761671,
+          "U_tensor": 0.0,
+          "U_mem": 71.982771,
+          "U_bottle_neck": 71.982771,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(2048, 1, 1)",
+              "nvtx_range": "119333  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 105.248,
+              "F_cuda": 259637248.0,
+              "F_tensor": 0.0,
+              "B_mem": 253917440.0,
+              "U_cuda": 17.761671,
+              "U_tensor": 0.0,
+              "U_mem": 71.982771,
+              "T_us": 117.18784019351006
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.12441600114107132, 0.12009599804878235, 0.11868800222873688, 0.11900799721479416, 0.11987199634313583, 0.11660800129175186, 0.11990399658679962, 0.1157120019197464, 0.1143999993801117, 0.11478400230407715, 0.11753600090742111, 0.11980800330638885, 0.12064000219106674, 0.11635199934244156, 0.11379200220108032, 0.11459200084209442, 0.11795199662446976, 0.11635199934244156, 0.1162559986114502, 0.11760000139474869, 0.11478400230407715, 0.11667200177907944, 0.11593600362539291, 0.11507199704647064, 0.11558400094509125, 0.12006399780511856, 0.11785600334405899, 0.11670400202274323, 0.11606399714946747, 0.1186240017414093, 0.11846400052309036, 0.11881600320339203, 0.11641599982976913, 0.11561600118875504, 0.11820799857378006, 0.11622399836778641, 0.11689600348472595, 0.11785600334405899, 0.11414399743080139, 0.11638399958610535, 0.11628799885511398, 0.1191679984331131, 0.11907199770212173, 0.1170559972524643, 0.1194240003824234, 0.11766400188207626, 0.11363200098276138, 0.11513599753379822, 0.11552000045776367, 0.11568000167608261]
+        }
+      },
+      "[2048, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [2048, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [2048, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [33, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [2048],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [2048],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [4096, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [2048, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 2048,
+              "num_heads": 128
+            }
+          },
+          "T_us": 210.94976007938385,
+          "latency_ms": 0.21094976007938385,
+          "ncu_time_us": 202.784,
+          "bandwidth_gbps": 2580.327599810636,
+          "cuda_tflops": 2.5420634369575508,
+          "tensor_tflops": 0.0,
+          "F_cuda": 515489792.0,
+          "F_tensor": 0.0,
+          "B_mem": 523249152.0,
+          "U_cuda": 17.909006,
+          "U_tensor": 0.0,
+          "U_mem": 76.981617,
+          "U_bottle_neck": 76.981617,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(2048, 1, 1)",
+              "nvtx_range": "119463  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 202.784,
+              "F_cuda": 515489792.0,
+              "F_tensor": 0.0,
+              "B_mem": 523249152.0,
+              "U_cuda": 17.909006,
+              "U_tensor": 0.0,
+              "U_mem": 76.981617,
+              "T_us": 210.94976007938385
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.22220799326896667, 0.2131199985742569, 0.21369600296020508, 0.21606400609016418, 0.20918400585651398, 0.2054399996995926, 0.20815999805927277, 0.2056639939546585, 0.21104000508785248, 0.20902399718761444, 0.2118079960346222, 0.21328000724315643, 0.21315200626850128, 0.2130880057811737, 0.2078080028295517, 0.20841600000858307, 0.21932800114154816, 0.21091200411319733, 0.20643199980258942, 0.21251200139522552, 0.21273599565029144, 0.20931200683116913, 0.20668800175189972, 0.21091200411319733, 0.208639994263649, 0.21558399498462677, 0.2088319957256317, 0.20988799631595612, 0.2112320065498352, 0.21503999829292297, 0.20800000429153442, 0.2099519968032837, 0.21344000101089478, 0.21081599593162537, 0.208639994263649, 0.20630399882793427, 0.21107199788093567, 0.20854400098323822, 0.2101760059595108, 0.21107199788093567, 0.20851199328899384, 0.21564799547195435, 0.21091200411319733, 0.20979200303554535, 0.21094399690628052, 0.20739200711250305, 0.21593600511550903, 0.21558399498462677, 0.20665599405765533, 0.2088959962129593]
+        }
+      },
+      "[8192, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [8192, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [8192, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [129, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [8192],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [8192],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [8192, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [8192, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 8192,
+              "num_heads": 64
+            }
+          },
+          "T_us": 384.1260802745819,
+          "latency_ms": 0.3841260802745819,
+          "ncu_time_us": 373.152,
+          "bandwidth_gbps": 2868.9756453134382,
+          "cuda_tflops": 2.783179487179487,
+          "tensor_tflops": 0.0,
+          "F_cuda": 1038548992.0,
+          "F_tensor": 0.0,
+          "B_mem": 1070564000.0000001,
+          "U_cuda": 19.945557,
+          "U_tensor": 0.0,
+          "U_mem": 85.587813,
+          "U_bottle_neck": 85.587813,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(8192, 1, 1)",
+              "nvtx_range": "119593  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 373.152,
+              "F_cuda": 1038548992.0,
+              "F_tensor": 0.0,
+              "B_mem": 1070564000.0000001,
+              "U_cuda": 19.945557,
+              "U_tensor": 0.0,
+              "U_mem": 85.587813,
+              "T_us": 384.1260802745819
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.38732799887657166, 0.3843199908733368, 0.3837440013885498, 0.3858560025691986, 0.38416001200675964, 0.3826240003108978, 0.38444799184799194, 0.38624000549316406, 0.38332799077033997, 0.3868800103664398, 0.38495999574661255, 0.3840320110321045, 0.3837760090827942, 0.3829439878463745, 0.38144001364707947, 0.382207989692688, 0.38646399974823, 0.38784000277519226, 0.3842560052871704, 0.3822399973869324, 0.3840000033378601, 0.38598400354385376, 0.3824639916419983, 0.38329601287841797, 0.389631986618042, 0.3866559863090515, 0.3829120099544525, 0.3843519985675812, 0.38284799456596375, 0.38367998600006104, 0.38153600692749023, 0.385888010263443, 0.38355201482772827, 0.38495999574661255, 0.3834559917449951, 0.38198399543762207, 0.38464000821113586, 0.382207989692688, 0.38201600313186646, 0.38387200236320496, 0.38147199153900146, 0.381087988615036, 0.38710400462150574, 0.384768009185791, 0.3813759982585907, 0.3868800103664398, 0.3834879994392395, 0.38288000226020813, 0.3843519985675812, 0.38387200236320496]
+        }
+      },
+      "[8192, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [8192, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [8192, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [129, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [8192],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [8192],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [8192, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [8192, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 8192,
+              "num_heads": 128
+            }
+          },
+          "T_us": 742.2937631607056,
+          "latency_ms": 0.7422937631607056,
+          "ncu_time_us": 732.448,
+          "bandwidth_gbps": 2928.3266525405215,
+          "cuda_tflops": 2.8151611691205383,
+          "tensor_tflops": 0.0,
+          "F_cuda": 2061959168.0,
+          "F_tensor": 0.0,
+          "B_mem": 2144847000.0,
+          "U_cuda": 19.770106,
+          "U_tensor": 0.0,
+          "U_mem": 87.358197,
+          "U_bottle_neck": 87.358197,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(8192, 1, 1)",
+              "nvtx_range": "119723  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 732.448,
+              "F_cuda": 2061959168.0,
+              "F_tensor": 0.0,
+              "B_mem": 2144847000.0,
+              "U_cuda": 19.770106,
+              "U_tensor": 0.0,
+              "U_mem": 87.358197,
+              "T_us": 742.2937631607056
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [0.7516480088233948, 0.7434880137443542, 0.7443199753761292, 0.7423999905586243, 0.7486079931259155, 0.7415040135383606, 0.7398719787597656, 0.7420160174369812, 0.7411519885063171, 0.7400959730148315, 0.7407360076904297, 0.7436479926109314, 0.7439360022544861, 0.7426239848136902, 0.7402240037918091, 0.7391679883003235, 0.7415040135383606, 0.7400959730148315, 0.7416960000991821, 0.7405760288238525, 0.7436800003051758, 0.7450559735298157, 0.7473919987678528, 0.739296019077301, 0.7395200133323669, 0.7408639788627625, 0.7429119944572449, 0.7408000230789185, 0.741919994354248, 0.7394559979438782, 0.7417920231819153, 0.7422720193862915, 0.7412480115890503, 0.7429760098457336, 0.743232011795044, 0.7439360022544861, 0.7400959730148315, 0.7405760288238525, 0.7440000176429749, 0.7405760288238525, 0.7427840232849121, 0.744159996509552, 0.7407680153846741, 0.7440000176429749, 0.7402560114860535, 0.7449920177459717, 0.7427840232849121, 0.741919994354248, 0.7408639788627625, 0.7412480115890503]
+        }
+      },
+      "[32768, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [32768, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [32768, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [513, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [32768],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [32768],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [32768, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [32768, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 32768,
+              "num_heads": 64
+            }
+          },
+          "T_us": 1466.8844819068909,
+          "latency_ms": 1.466884481906891,
+          "ncu_time_us": 1458.496,
+          "bandwidth_gbps": 2974.5600947825706,
+          "cuda_tflops": 2.848273816314889,
+          "tensor_tflops": 0.0,
+          "F_cuda": 4154195968.0,
+          "F_tensor": 0.0,
+          "B_mem": 4338384000.0,
+          "U_cuda": 20.32571,
+          "U_tensor": 0.0,
+          "U_mem": 88.732424,
+          "U_bottle_neck": 88.732424,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(32768, 1, 1)",
+              "nvtx_range": "119853  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 1458.496,
+              "F_cuda": 4154195968.0,
+              "F_tensor": 0.0,
+              "B_mem": 4338384000.0,
+              "U_cuda": 20.32571,
+              "U_tensor": 0.0,
+              "U_mem": 88.732424,
+              "T_us": 1466.8844819068909
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [1.4745919704437256, 1.4672960042953491, 1.4678720235824585, 1.4721280336380005, 1.4676480293273926, 1.466752052307129, 1.4676159620285034, 1.466431975364685, 1.4659199714660645, 1.4648000001907349, 1.4672960042953491, 1.4673919677734375, 1.471295952796936, 1.4685759544372559, 1.4654719829559326, 1.4659839868545532, 1.4664640426635742, 1.4660160541534424, 1.4678720235824585, 1.4659199714660645, 1.4685120582580566, 1.4648319482803345, 1.4649920463562012, 1.4655359983444214, 1.4693440198898315, 1.4672640562057495, 1.4653120040893555, 1.4652479887008667, 1.4668480157852173, 1.465664029121399, 1.4680320024490356, 1.4668159484863281, 1.468000054359436, 1.4672000408172607, 1.4674880504608154, 1.465343952178955, 1.4665919542312622, 1.4644800424575806, 1.465343952178955, 1.4666240215301514, 1.4675519466400146, 1.4671039581298828, 1.4653760194778442, 1.4668159484863281, 1.4665600061416626, 1.4654719829559326, 1.4650239944458008, 1.4672960042953491, 1.466528058052063, 1.4636800289154053]
+        }
+      },
+      "[32768, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [32768, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [32768, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [513, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [32768],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [32768],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [32768, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [32768, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 32768,
+              "num_heads": 128
+            }
+          },
+          "T_us": 2896.802558898926,
+          "latency_ms": 2.896802558898926,
+          "ncu_time_us": 2890.976,
+          "bandwidth_gbps": 2986.751878950223,
+          "cuda_tflops": 2.8529592331447926,
+          "tensor_tflops": 0.0,
+          "F_cuda": 8247836672.0,
+          "F_tensor": 0.0,
+          "B_mem": 8634628000.0,
+          "U_cuda": 20.046075,
+          "U_tensor": 0.0,
+          "U_mem": 89.095713,
+          "U_bottle_neck": 89.095713,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(32768, 1, 1)",
+              "nvtx_range": "119983  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 2890.976,
+              "F_cuda": 8247836672.0,
+              "F_tensor": 0.0,
+              "B_mem": 8634628000.0,
+              "U_cuda": 20.046075,
+              "U_tensor": 0.0,
+              "U_mem": 89.095713,
+              "T_us": 2896.802558898926
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [2.911679983139038, 2.8989439010620117, 2.9005439281463623, 2.895711898803711, 2.894495964050293, 2.8946878910064697, 2.8972480297088623, 2.8984639644622803, 2.897952079772949, 2.900160074234009, 2.893984079360962, 2.8937599658966064, 2.8946878910064697, 2.8946239948272705, 2.8956480026245117, 2.8949759006500244, 2.8957760334014893, 2.894495964050293, 2.8935039043426514, 2.9021759033203125, 2.8944320678710938, 2.895551919937134, 2.8989760875701904, 2.8984320163726807, 2.895103931427002, 2.8931519985198975, 2.8999359607696533, 2.894912004470825, 2.8966081142425537, 2.8973441123962402, 2.8963840007781982, 2.8980801105499268, 2.893887996673584, 2.897984027862549, 2.8952319622039795, 2.896512031555176, 2.892256021499634, 2.897631883621216, 2.900576114654541, 2.8975040912628174, 2.8963840007781982, 2.90118408203125, 2.8967039585113525, 2.8957440853118896, 2.9021120071411133, 2.894047975540161, 2.895359992980957, 2.893951892852783, 2.8940160274505615, 2.8966081142425537]
+        }
+      },
+      "[65536, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [65536, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [65536, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [1025, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [65536],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [65536],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [65536, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [65536, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 65536,
+              "num_heads": 64
+            }
+          },
+          "T_us": 2908.524799346924,
+          "latency_ms": 2.9085247993469237,
+          "ncu_time_us": 2902.5919999999996,
+          "bandwidth_gbps": 2995.9026277203275,
+          "cuda_tflops": 2.8624043392939833,
+          "tensor_tflops": 0.0,
+          "F_cuda": 8308391936.0,
+          "F_tensor": 0.0,
+          "B_mem": 8695883000.0,
+          "U_cuda": 20.433111,
+          "U_tensor": 0.0,
+          "U_mem": 89.36917,
+          "U_bottle_neck": 89.36917,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(65536, 1, 1)",
+              "nvtx_range": "120113  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 2902.5919999999996,
+              "F_cuda": 8308391936.0,
+              "F_tensor": 0.0,
+              "B_mem": 8695883000.0,
+              "U_cuda": 20.433111,
+              "U_tensor": 0.0,
+              "U_mem": 89.36917,
+              "T_us": 2908.524799346924
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [2.913408041000366, 2.9150400161743164, 2.9095680713653564, 2.910720109939575, 2.907520055770874, 2.9090559482574463, 2.9091200828552246, 2.909248113632202, 2.907167911529541, 2.9079039096832275, 2.9079999923706055, 2.9083199501037598, 2.9080960750579834, 2.910720109939575, 2.90665602684021, 2.9079039096832275, 2.907327890396118, 2.9061760902404785, 2.9068479537963867, 2.9081919193267822, 2.906912088394165, 2.9108479022979736, 2.907104015350342, 2.9084479808807373, 2.9068479537963867, 2.91212797164917, 2.908735990524292, 2.9108479022979736, 2.9092159271240234, 2.9080960750579834, 2.9078400135040283, 2.907104015350342, 2.9085121154785156, 2.9066879749298096, 2.9071359634399414, 2.9059839248657227, 2.905888080596924, 2.907615900039673, 2.909791946411133, 2.9121599197387695, 2.9086720943450928, 2.906464099884033, 2.911263942718506, 2.9079039096832275, 2.9061760902404785, 2.9096319675445557, 2.908031940460205, 2.9074559211730957, 2.9100160598754883, 2.9057281017303467]
+        }
+      },
+      "[65536, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [65536, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [65536, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [1025, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [65536],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [65536],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [65536, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [65536, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 65536,
+              "num_heads": 128
+            }
+          },
+          "T_us": 5764.853763580322,
+          "latency_ms": 5.764853763580322,
+          "ncu_time_us": 5758.752,
+          "bandwidth_gbps": 3002.022139519118,
+          "cuda_tflops": 2.864452809219775,
+          "tensor_tflops": 0.0,
+          "F_cuda": 16495673344.0,
+          "F_tensor": 0.0,
+          "B_mem": 17287901000.0,
+          "U_cuda": 20.096043,
+          "U_tensor": 0.0,
+          "U_mem": 89.551396,
+          "U_bottle_neck": 89.551396,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(65536, 1, 1)",
+              "nvtx_range": "120243  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5758.752,
+              "F_cuda": 16495673344.0,
+              "F_tensor": 0.0,
+              "B_mem": 17287901000.0,
+              "U_cuda": 20.096043,
+              "U_tensor": 0.0,
+              "U_mem": 89.551396,
+              "T_us": 5764.853763580322
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [5.773536205291748, 5.7682881355285645, 5.766016006469727, 5.7649922370910645, 5.764512062072754, 5.765888214111328, 5.760704040527344, 5.766560077667236, 5.766816139221191, 5.762432098388672, 5.763360023498535, 5.761504173278809, 5.766016006469727, 5.767360210418701, 5.763999938964844, 5.7611517906188965, 5.7669758796691895, 5.765727996826172, 5.7678399085998535, 5.765888214111328, 5.761631965637207, 5.766143798828125, 5.765024185180664, 5.76255989074707, 5.763807773590088, 5.766335964202881, 5.767199993133545, 5.766111850738525, 5.762847900390625, 5.764832019805908, 5.765247821807861, 5.765344142913818, 5.764383792877197, 5.766719818115234, 5.762335777282715, 5.763775825500488, 5.766304016113281, 5.764863967895508, 5.761472225189209, 5.7669758796691895, 5.768223762512207, 5.763455867767334, 5.76416015625, 5.771327972412109, 5.761216163635254, 5.757664203643799, 5.758848190307617, 5.765984058380127, 5.761055946350098, 5.767263889312744]
+        }
+      },
+      "[98304, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [98304, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [98304, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [1537, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [98304],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [98304],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [98304, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [98304, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 98304,
+              "num_heads": 64
+            }
+          },
+          "T_us": 4351.2908935546875,
+          "latency_ms": 4.351290893554688,
+          "ncu_time_us": 4342.88,
+          "bandwidth_gbps": 3005.5610562575985,
+          "cuda_tflops": 2.8696597428434587,
+          "tensor_tflops": 0.0,
+          "F_cuda": 12462587904.0,
+          "F_tensor": 0.0,
+          "B_mem": 13052791000.0,
+          "U_cuda": 20.469936,
+          "U_tensor": 0.0,
+          "U_mem": 89.656981,
+          "U_bottle_neck": 89.656981,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(98304, 1, 1)",
+              "nvtx_range": "120373  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 4342.88,
+              "F_cuda": 12462587904.0,
+              "F_tensor": 0.0,
+              "B_mem": 13052791000.0,
+              "U_cuda": 20.469936,
+              "U_tensor": 0.0,
+              "U_mem": 89.656981,
+              "T_us": 4351.2908935546875
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [4.363903999328613, 4.354015827178955, 4.3509440422058105, 4.35152006149292, 4.3533759117126465, 4.352096080780029, 4.352511882781982, 4.347519874572754, 4.351583957672119, 4.361824035644531, 4.351263999938965, 4.349728107452393, 4.349728107452393, 4.351136207580566, 4.348735809326172, 4.350240230560303, 4.3509440422058105, 4.349503993988037, 4.348608016967773, 4.3496317863464355, 4.352704048156738, 4.348639965057373, 4.349376201629639, 4.350048065185547, 4.34991979598999, 4.348320007324219, 4.351103782653809, 4.352384090423584, 4.350912094116211, 4.348288059234619, 4.348544120788574, 4.353087902069092, 4.351039886474609, 4.350048065185547, 4.355264186859131, 4.348576068878174, 4.356095790863037, 4.3504319190979, 4.348383903503418, 4.354112148284912, 4.352960109710693, 4.350560188293457, 4.35206413269043, 4.349535942077637, 4.350016117095947, 4.347360134124756, 4.353951930999756, 4.352799892425537, 4.351232051849365, 4.347968101501465]
+        }
+      },
+      "[98304, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [98304, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [98304, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [1537, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [98304],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [98304],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [98304, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [98304, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 98304,
+              "num_heads": 128
+            }
+          },
+          "T_us": 8636.520328521729,
+          "latency_ms": 8.636520328521728,
+          "ncu_time_us": 8627.328,
+          "bandwidth_gbps": 3006.8018742303525,
+          "cuda_tflops": 2.8680386344416253,
+          "tensor_tflops": 0.0,
+          "F_cuda": 24743510016.0,
+          "F_tensor": 0.0,
+          "B_mem": 25940666000.0,
+          "U_cuda": 20.118463,
+          "U_tensor": 0.0,
+          "U_mem": 89.693757,
+          "U_bottle_neck": 89.693757,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(98304, 1, 1)",
+              "nvtx_range": "120503  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 8627.328,
+              "F_cuda": 24743510016.0,
+              "F_tensor": 0.0,
+              "B_mem": 25940666000.0,
+              "U_cuda": 20.118463,
+              "U_tensor": 0.0,
+              "U_mem": 89.693757,
+              "T_us": 8636.520328521729
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [8.648544311523438, 8.634207725524902, 8.641056060791016, 8.636704444885254, 8.633824348449707, 8.638175964355469, 8.633760452270508, 8.634431838989258, 8.641471862792969, 8.636351585388184, 8.633567810058594, 8.635583877563477, 8.635071754455566, 8.632255554199219, 8.635168075561523, 8.64031982421875, 8.63974380493164, 8.634976387023926, 8.638688087463379, 8.635552406311035, 8.635071754455566, 8.642592430114746, 8.635968208312988, 8.637344360351562, 8.632575988769531, 8.634688377380371, 8.635744094848633, 8.63481616973877, 8.633600234985352, 8.636320114135742, 8.639391899108887, 8.637056350708008, 8.645055770874023, 8.634719848632812, 8.636223793029785, 8.63548755645752, 8.637824058532715, 8.638815879821777, 8.629440307617188, 8.638143539428711, 8.633888244628906, 8.635456085205078, 8.636192321777344, 8.634623527526855, 8.63372802734375, 8.641152381896973, 8.63315200805664, 8.630751609802246, 8.634207725524902, 8.64252758026123]
+        }
+      },
+      "[131072, 64]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [131072, 64, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [131072, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2049, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [131072],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [131072],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [131072, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 64
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [131072, 64, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 131072,
+              "num_heads": 64
+            }
+          },
+          "T_us": 5793.841924667358,
+          "latency_ms": 5.793841924667358,
+          "ncu_time_us": 5782.976,
+          "bandwidth_gbps": 3010.7050418331323,
+          "cuda_tflops": 2.8733966511360243,
+          "tensor_tflops": 0.0,
+          "F_cuda": 16616783872.0,
+          "F_tensor": 0.0,
+          "B_mem": 17410835000.0,
+          "U_cuda": 20.49499,
+          "U_tensor": 0.0,
+          "U_mem": 89.810062,
+          "U_bottle_neck": 89.810062,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 64, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(131072, 1, 1)",
+              "nvtx_range": "120633  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 5782.976,
+              "F_cuda": 16616783872.0,
+              "F_tensor": 0.0,
+              "B_mem": 17410835000.0,
+              "U_cuda": 20.49499,
+              "U_tensor": 0.0,
+              "U_mem": 89.810062,
+              "T_us": 5793.841924667358
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [5.8066558837890625, 5.792416095733643, 5.794047832489014, 5.7939839363098145, 5.79417610168457, 5.799168109893799, 5.792704105377197, 5.795616149902344, 5.793216228485107, 5.7969279289245605, 5.79801607131958, 5.796351909637451, 5.790624141693115, 5.790272235870361, 5.79852819442749, 5.79472017288208, 5.795936107635498, 5.791007995605469, 5.792511940002441, 5.79366397857666, 5.7927680015563965, 5.793791770935059, 5.796703815460205, 5.789760112762451, 5.79260778427124, 5.792096138000488, 5.793727874755859, 5.794464111328125, 5.791423797607422, 5.791135787963867, 5.791264057159424, 5.791359901428223, 5.794271945953369, 5.794816017150879, 5.792992115020752, 5.794335842132568, 5.791232109069824, 5.792895793914795, 5.791071891784668, 5.796224117279053, 5.794496059417725, 5.794559955596924, 5.790751934051514, 5.7946882247924805, 5.793600082397461, 5.79318380355835, 5.795487880706787, 5.791744232177734, 5.792672157287598, 5.791423797607422]
+        }
+      },
+      "[131072, 128]": {
+        "torch.bfloat16": {
+          "config": {
+            "inputs": {
+              "q": {
+                "shape": [131072, 128, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "kv": {
+                "shape": [131072, 512],
+                "dtype": "torch.bfloat16"
+              },
+              "k_cache": {
+                "shape": [2049, 37376],
+                "dtype": "torch.uint8"
+              },
+              "slot_mapping": {
+                "shape": [131072],
+                "dtype": "torch.int64"
+              },
+              "position_ids": {
+                "shape": [131072],
+                "dtype": "torch.int64"
+              },
+              "cos_sin_cache": {
+                "shape": [131072, 64],
+                "dtype": "torch.float32"
+              },
+              "q_head_padded": {
+                "scalar": 128
+              },
+              "eps": {
+                "scalar": 1e-06
+              },
+              "cache_block_size": {
+                "scalar": 64
+              }
+            },
+            "outputs": {
+              "q_out": {
+                "shape": [131072, 128, 512],
+                "dtype": "torch.bfloat16"
+              }
+            },
+            "dims": {
+              "num_tokens": 131072,
+              "num_heads": 128
+            }
+          },
+          "T_us": 11508.060188293457,
+          "latency_ms": 11.508060188293458,
+          "ncu_time_us": 11501.887999999999,
+          "bandwidth_gbps": 3007.682303983486,
+          "cuda_tflops": 2.8683418485730345,
+          "tensor_tflops": 0.0,
+          "F_cuda": 32991346688.0,
+          "F_tensor": 0.0,
+          "B_mem": 34594025000.0,
+          "U_cuda": 20.121439,
+          "U_tensor": 0.0,
+          "U_mem": 89.719622,
+          "U_bottle_neck": 89.719622,
+          "bottle_neck_unit": "mem",
+          "num_kernels": 1,
+          "per_kernel": [
+            {
+              "name": "void fusedDeepseekV4QNormRopeKVRopeQuantInsertKernelReducedGrid<BFloat16, 128, 1, 0>(const T1 *, T1 *, const T1 *, unsigned char *, const long *, const long *, const float *, float, int, int, int, int, int, bool, bool)",
+              "grid_size": "(131072, 1, 1)",
+              "nvtx_range": "120763  \"<default domain>:kiro_target:none:none:none:none:none:none\" ",
+              "ncu_time_us": 11501.887999999999,
+              "F_cuda": 32991346688.0,
+              "F_tensor": 0.0,
+              "B_mem": 34594025000.0,
+              "U_cuda": 20.121439,
+              "U_tensor": 0.0,
+              "U_mem": 89.719622,
+              "T_us": 11508.060188293457
+            }
+          ],
+          "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+          "samples_ms": [11.517087936401367, 11.511743545532227, 11.507743835449219, 11.506879806518555, 11.503552436828613, 11.514047622680664, 11.50921630859375, 11.511136054992676, 11.510175704956055, 11.504256248474121, 11.508255958557129, 11.50921630859375, 11.502400398254395, 11.511199951171875, 11.511520385742188, 11.511903762817383, 11.50534439086914, 11.508352279663086, 11.503711700439453, 11.506208419799805, 11.511008262634277, 11.508031845092773, 11.508319854736328, 11.503935813903809, 11.508000373840332, 11.50387191772461, 11.512831687927246, 11.508255958557129, 11.506336212158203, 11.504256248474121, 11.505791664123535, 11.507424354553223, 11.507583618164062, 11.505632400512695, 11.51257610321045, 11.510687828063965, 11.501888275146484, 11.50931167602539, 11.507935523986816, 11.507328033447266, 11.50598430633545, 11.512384414672852, 11.506336212158203, 11.513664245605469, 11.510751724243164, 11.510144233703613, 11.504159927368164, 11.503999710083008, 11.508768081665039, 11.501855850219727]
+        }
+      }
+    },
+    "_collection": {
+      "graph": false,
+      "timing_protocol": "no-graph-device-event-reset-outside-10warmup-50sample-mean",
+      "warmup_calls": 10,
+      "timed_calls": 50,
+      "aggregation": "mean",
+      "reference_chip": "NVIDIA H800",
+      "environment": {
+        "hardware": {
+          "gpu": {
+            "name": "NVIDIA H800",
+            "uuid": "56b64cc2-61c8-2e60-f861-6da66026f6a0",
+            "total_memory_bytes": 85029158912,
+            "total_memory_gib": 79.19,
+            "compute_capability": "9.0",
+            "multiprocessor_count": 132,
+            "cuda_device_index": 0,
+            "driver_version": "570.124.06"
+          },
+          "cpu_model": "Intel(R) Xeon(R) Platinum 8468V",
+          "cpu_architecture": "x86_64",
+          "cpu_socket_count": 2,
+          "physical_cpu_core_count": 96,
+          "logical_cpu_count": 192,
+          "cpu_threads_per_core": 2,
+          "numa_node_count": 2,
+          "process_cpu_affinity_count": 192,
+          "hypervisor_vendor": null
+        },
+        "software": {
+          "os": "Linux",
+          "os_release": "5.15.0-78-generic",
+          "machine": "x86_64",
+          "python": "3.12.3",
+          "packages": {
+            "torch": "2.13.0",
+            "triton": "3.6.0",
+            "vllm": "0.32.0",
+            "sglang": null
+          },
+          "torch_cuda_version": "13.0",
+          "nvcc_version": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Tue_Dec_16_07:23:41_PM_PST_2025\nCuda compilation tools, release 13.1, V13.1.115\nBuild cuda_13.1.r13.1/compiler.37061995_0",
+          "ncu_version": "NVIDIA (R) Nsight Compute Command Line Profiler\nCopyright (c) 2018-2025 NVIDIA Corporation\nVersion 2025.4.1.0 (build 37053803) (public-release)"
+        },
+        "run": {},
+        "environment_variables": {
+          "CUDA_VISIBLE_DEVICES": "7",
+          "CUDA_DEVICE_ORDER": null
+        }
+      }
+    }
+  }
+}
